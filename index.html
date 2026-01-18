@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Papan Skor Digital</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="particles"></div>
+
+    <div id="setup-screen">
+      <div class="glass-card">
+        <div class="title">⚡ Setup Pertandingan</div>
+
+        <div class="input-group">
+          <label class="label-a">Nama Team A (Orange)</label>
+          <input
+            type="text"
+            id="inputTeamA"
+            placeholder="Masukkan nama Team A"
+            value="Team A"
+          />
+        </div>
+
+        <div class="input-group">
+          <label class="label-b">Nama Team B (Kuning)</label>
+          <input
+            type="text"
+            id="inputTeamB"
+            placeholder="Masukkan nama Team B"
+            value="Team B"
+          />
+        </div>
+
+        <button class="btn-start" onclick="startGame()">🚀 Mulai</button>
+      </div>
+    </div>
+
+    <div id="match-screen">
+      <div
+        class="team-panel team-a-side"
+        id="panelA"
+        onclick="addScore('A', event)"
+      >
+        <div class="team-name" id="displayTeamA">TEAM A</div>
+        <div class="logo-placeholder"><div class="logo-slash"></div></div>
+        <div class="score-display" id="scoreA">0</div>
+        <div class="tap-hint">Tap untuk +1</div>
+      </div>
+
+      <div
+        class="team-panel team-b-side"
+        id="panelB"
+        onclick="addScore('B', event)"
+      >
+        <div class="team-name" id="displayTeamB">TEAM B</div>
+        <div class="logo-placeholder"><div class="logo-slash"></div></div>
+        <div class="score-display" id="scoreB">0</div>
+        <div class="tap-hint">Tap untuk +1</div>
+      </div>
+
+      <div class="dock-control">
+        <button class="dock-btn minus-btn" onclick="minusScore('A')">
+          - A
+        </button>
+        <button class="dock-btn minus-btn" onclick="minusScore('B')">
+          - B
+        </button>
+        <button class="dock-btn reset-btn" onclick="resetScores()">
+          🔄 Reset
+        </button>
+        <button class="dock-btn new-game-btn" onclick="newGame()">
+          🎮 Game Baru
+        </button>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

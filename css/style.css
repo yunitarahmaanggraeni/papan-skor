@@ -1,0 +1,331 @@
+:root {
+  /* Tema Warna: Kuning & Orange */
+  --bg-gradient: linear-gradient(135deg, #ff9800, #ffc107, #ff5722);
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+
+  /* Warna Tim */
+  --team-a-bg: #ff5722;
+  --team-b-bg: #ffc107;
+  --text-color: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  user-select: none;
+}
+
+body {
+  background: var(--bg-gradient);
+  background-size: 400% 400%;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--text-color);
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+  pointer-events: none;
+  animation: particleMove 20s linear infinite;
+}
+
+@keyframes particleMove {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50px);
+  }
+}
+
+/* --- SETUP SCREEN --- */
+#setup-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+  z-index: 10;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 40px;
+  width: 400px;
+  box-shadow: var(--glass-shadow);
+  text-align: center;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+.label-a::before {
+  content: "●";
+  color: var(--team-a-bg);
+  margin-right: 5px;
+}
+.label-b::before {
+  content: "●";
+  color: var(--team-b-bg);
+  margin-right: 5px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input[type="text"]::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+input[type="text"]:focus {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: #fff;
+}
+
+.btn-start {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, #ff9800, #ff5722);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 87, 34, 0.4);
+}
+
+/* --- MATCH SCREEN --- */
+#match-screen {
+  display: none;
+  height: 100vh;
+  width: 100vw;
+  flex-direction: row;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.team-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.team-a-side {
+  background: var(--team-a-bg);
+}
+.team-b-side {
+  background: var(--team-b-bg);
+}
+.team-panel:active {
+  filter: brightness(0.9);
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  background-color: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.team-name {
+  font-size: 2vw;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  top: 15%;
+}
+
+.logo-placeholder {
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  position: absolute;
+  top: 25%;
+}
+.logo-slash {
+  width: 40px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.5);
+  transform: rotate(-45deg);
+}
+
+.score-display {
+  font-size: 18vw;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.score-display.pop {
+  transform: scale(1.2);
+}
+
+.tap-hint {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+/* --- DOCK CONTROL --- */
+.dock-control {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 50px;
+  padding: 10px 20px;
+  display: flex;
+  gap: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.dock-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dock-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.dock-btn.minus-btn {
+  color: #ffcccc;
+  border-color: #ffcccc;
+}
+.dock-btn.reset-btn {
+  background: #e74c3c;
+  border: none;
+}
+.dock-btn.new-game-btn {
+  background: #8e44ad;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  #match-screen {
+    flex-direction: column;
+  }
+  .team-name {
+    font-size: 24px;
+    top: 20px;
+    position: relative;
+  }
+  .logo-placeholder {
+    display: none;
+  }
+  .score-display {
+    font-size: 80px;
+  }
+  .glass-card {
+    width: 90%;
+  }
+}
